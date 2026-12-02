@@ -1,5 +1,5 @@
 window.dianxiaomi_saleyee_parser_core = async () => {
-    console.log('dianxiaomi_saleyee_parser_core running', '202611052359')
+    console.log('dianxiaomi_saleyee_parser_core running', '202612022234')
     // const ServiceCharge = 0.15
     const ServiceCharge = 0
     function styles(content){
@@ -279,9 +279,9 @@ window.dianxiaomi_saleyee_parser_core = async () => {
             return styles
         },
         package_size: () => {
-            const tr = findElementsByText('包装尺寸', query('.chooseSpec'))?.[0]?.closest('tr');
-            const sizeTxt = tr.querySelector('td:nth-of-type(2)').innerText || '';
-            const weightTxt = tr.querySelector('td:nth-of-type(3)').innerText || '';
+            const tr = findElementsByText('包裹 1', query('.chooseSpec'))?.[0]?.closest('tr') || findElementsByText('包装尺寸', query('.chooseSpec'))?.[0]?.closest('tr');
+            const sizeTxt = tr.querySelector('td:nth-of-type(2)')?.innerText || '';
+            const weightTxt = tr.querySelector('td:nth-of-type(3)')?.innerText || '';
             let size = [0, 0, 0];
             const newSize = sizeTxt.split(' × ').map((s) =>  parseInt(s));
             size[0] = newSize[0] || 0;
