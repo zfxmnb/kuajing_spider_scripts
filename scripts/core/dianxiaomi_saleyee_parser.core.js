@@ -1,5 +1,5 @@
 window.dianxiaomi_saleyee_parser_core = async () => {
-    console.log('dianxiaomi_saleyee_parser_core running', '202612022234')
+    console.log('dianxiaomi_saleyee_parser_core running', '202612022345')
     // const ServiceCharge = 0.15
     const ServiceCharge = 0
     function styles(content){
@@ -280,7 +280,7 @@ window.dianxiaomi_saleyee_parser_core = async () => {
         },
         package_size: () => {
             const tr = findElementsByText('包裹 1', query('.chooseSpec'))?.[0]?.closest('tr');
-            const weightTxt = tr.querySelector('td:nth-of-type(4)')?.innerText || '';
+            const weightTxt = parseFloat(tr.querySelector('td:nth-of-type(4)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
             const size0 = parseFloat(tr.querySelector('td:nth-of-type(1)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
             const size1 = parseFloat(tr.querySelector('td:nth-of-type(2)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
             const size2 = parseFloat(tr.querySelector('td:nth-of-type(3)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
@@ -311,7 +311,7 @@ window.dianxiaomi_saleyee_parser_core = async () => {
                 }
             }
             const tr = findElementsByText('商品尺寸', query('.chooseSpec'))?.[0]?.closest('tr');
-            const weightTxt = tr.querySelector('td:nth-of-type(4)')?.innerText || '';
+            const weightTxt = parseFloat(tr.querySelector('td:nth-of-type(4)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
             const size0 = parseFloat(tr.querySelector('td:nth-of-type(1)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
             const size1 = parseFloat(tr.querySelector('td:nth-of-type(2)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
             const size2 = parseFloat(tr.querySelector('td:nth-of-type(3)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
