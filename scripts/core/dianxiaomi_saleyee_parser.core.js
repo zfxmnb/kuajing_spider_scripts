@@ -279,14 +279,15 @@ window.dianxiaomi_saleyee_parser_core = async () => {
             return styles
         },
         package_size: () => {
-            const tr = findElementsByText('包裹 1', query('.chooseSpec'))?.[0]?.closest('tr') || findElementsByText('包装尺寸', query('.chooseSpec'))?.[0]?.closest('tr');
-            const sizeTxt = tr.querySelector('td:nth-of-type(2)')?.innerText || '';
-            const weightTxt = tr.querySelector('td:nth-of-type(3)')?.innerText || '';
+            const tr = findElementsByText('包裹 1', query('.chooseSpec'))?.[0]?.closest('tr');
+            const weightTxt = tr.querySelector('td:nth-of-type(4)')?.innerText || '';
+            const size0 = parseFloat(tr.querySelector('td:nth-of-type(1)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
+            const size1 = parseFloat(tr.querySelector('td:nth-of-type(2)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
+            const size2 = parseFloat(tr.querySelector('td:nth-of-type(3)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
             let size = [0, 0, 0];
-            const newSize = sizeTxt.split(' × ').map((s) =>  parseInt(s));
-            size[0] = newSize[0] || 0;
-            size[1] = newSize[1] || 0;
-            size[2] = newSize[2] || 0;
+            size[0] = size0 || 0;
+            size[1] = size1 || 0;
+            size[2] = size2 || 0;
             return [...size, parseInt(weightTxt)]
         },
         size: () => {
@@ -309,13 +310,14 @@ window.dianxiaomi_saleyee_parser_core = async () => {
                     }
                 }
             }
-            const tr = findElementsByText('包装尺寸', query('.chooseSpec'))?.[0]?.closest('tr');
-            const sizeTxt = tr.querySelector('td:nth-of-type(2)').innerText || '';
-            const weightTxt = tr.querySelector('td:nth-of-type(3)').innerText || '';
-            const newSize = sizeTxt.split(' × ').map((s) =>  parseInt(s));
-            size[0] = size[0] || newSize[0] || 0;
-            size[1] = size[1] || newSize[1] || 0;
-            size[2] = size[2] || newSize[2] || 0;
+            const tr = findElementsByText('商品尺寸', query('.chooseSpec'))?.[0]?.closest('tr');
+            const weightTxt = tr.querySelector('td:nth-of-type(4)')?.innerText || '';
+            const size0 = parseFloat(tr.querySelector('td:nth-of-type(1)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
+            const size1 = parseFloat(tr.querySelector('td:nth-of-type(2)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
+            const size2 = parseFloat(tr.querySelector('td:nth-of-type(3)')?.innerText?.match(/[\d.]+$/)?.[0] || 0)
+            size[0] = size[0] || size0 || 0;
+            size[1] = size[1] || size1 || 0;
+            size[2] = size[2] || size2 || 0;
             return [...size, parseInt(weightTxt)]
         },
         colors: () => {
